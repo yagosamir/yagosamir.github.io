@@ -2,14 +2,13 @@
    CONFIGURACIÓN BASE
    ================================================================= */
 :root { 
-    --fuente-principal: 'Inter';
+    --fuente-principal: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     --color-negro: #0f1115;
     --color-blanco: #fff;
     --color-logos: #464748;
     --color-gris-claro: #e6e8ef;
     --color-boton: #2d6bff;
     --ancho-maximo: 1260px;
-    --transicion: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; } 
@@ -24,8 +23,12 @@ body {
     overflow-x: hidden;
 }
 
-img { max-width: 100%; display: block; border: 0; height: auto;}
-a { text-decoration: none; color: inherit; transition: var(--transicion); }
+img { max-width: 100%; display: block; border: 0; height: auto; }
+a {
+    text-decoration: none;
+    color: inherit;
+    transition: color 0.3s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.3s cubic-bezier(0.4, 0, 0.2, 1), border-color 0.3s cubic-bezier(0.4, 0, 0.2, 1), transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
 
 .contenedor {
     width: 100%;
@@ -117,7 +120,6 @@ a { text-decoration: none; color: inherit; transition: var(--transicion); }
     outline: none;
     box-shadow: none;
     -webkit-appearance: none;
-    -moz-appearance: none;
     appearance: none;
 }
 
@@ -126,7 +128,7 @@ a { text-decoration: none; color: inherit; transition: var(--transicion); }
     width: 25px;
     height: 2px;
     background-color: var(--color-blanco);
-    transition: var(--transicion);
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .menu-hamburguesa.abierto span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
@@ -134,24 +136,29 @@ a { text-decoration: none; color: inherit; transition: var(--transicion); }
 .menu-hamburguesa.abierto span:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
 
 /* =================================================================
-   HERO (VIDEO)
+   HERO (VIDEO CON ZOOM LIGERAMENTE REDUCIDO)
    ================================================================= */
 .seccion-hero {
     position: relative;
     height: 100vh;
+    height: 100dvh;
     display: flex;
     align-items: center;
     justify-content: center;
     overflow: hidden;
     text-align: center;
     color: var(--color-blanco);
+    background-color: #000;
 }
 
 .video-fondo {
     position: absolute;
-    top: 0; left: 0;
-    width: 100%; height: 100%;
-    object-fit: cover;
+    top: 50%;
+    left: 50%;
+    width: 95%;
+    height: 95%;
+    transform: translate(-50%, -50%);
+    object-fit: contain;
     z-index: 0;
 }
 
@@ -209,7 +216,7 @@ a { text-decoration: none; color: inherit; transition: var(--transicion); }
     width: auto;
     filter: grayscale(100%);
     opacity: .5;
-    transition: all .4s ease;
+    transition: filter 0.4s ease, opacity 0.4s ease, transform 0.4s ease;
 }
 
 .logo-img[src*="Proteus"] { height: 100px; opacity: .7; }
@@ -218,12 +225,14 @@ a { text-decoration: none; color: inherit; transition: var(--transicion); }
 .logo-img[src*="Proteus"]:hover { height: 100px; transform: scale(1.05); }
 
 /* =================================================================
-   SECCIÓN SOBRE MÍ (ACTUALIZADA)
+   SECCIÓN SOBRE MÍ
    ================================================================= */
 .seccion-sobre-mi {
     padding: 80px 0;
     background-color: var(--color-negro);
     position: relative;
+    content-visibility: auto;
+    contain-intrinsic-size: auto 640px;
 }
 
 .sobre-mi-grid {
@@ -238,17 +247,9 @@ a { text-decoration: none; color: inherit; transition: var(--transicion); }
     font-weight: 800;
     letter-spacing: 2px;
     color: var(--color-boton);
-    margin-bottom: 20px;
+    margin-bottom: 25px;
     display: block;
     text-transform: uppercase;
-}
-
-.titulo-sobre-mi {
-    font-size: 2.8rem;
-    font-weight: 800;
-    line-height: 1.1;
-    color: var(--color-blanco);
-    margin-bottom: 25px;
 }
 
 .sobre-mi-texto p {
@@ -274,9 +275,10 @@ a { text-decoration: none; color: inherit; transition: var(--transicion); }
     background-color: rgba(23, 24, 27, 0.7);
     border: 1px solid #283042;
     border-radius: 8px;
-    transition: var(--transicion);
+    transition: border-color 0.3s cubic-bezier(0.4, 0, 0.2, 1), transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     cursor: pointer;
     position: relative;
+    overflow: hidden;
 }
 
 .highlight-item::before {
@@ -285,9 +287,12 @@ a { text-decoration: none; color: inherit; transition: var(--transicion); }
     left: 0;
     top: 0;
     width: 3px;
-    height: 0;
+    height: 100%;
     background: var(--color-boton);
-    transition: height 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    transform: scaleY(0);
+    transform-origin: top;
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    will-change: transform;
 }
 
 .highlight-item:hover {
@@ -297,7 +302,7 @@ a { text-decoration: none; color: inherit; transition: var(--transicion); }
 }
 
 .highlight-item:hover::before {
-    height: 100%;
+    transform: scaleY(1);
 }
 
 .highlight-icon {
@@ -312,7 +317,7 @@ a { text-decoration: none; color: inherit; transition: var(--transicion); }
     font-size: 0.8rem;
     font-weight: 800;
     color: var(--color-boton);
-    transition: var(--transicion);
+    transition: border-color 0.3s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .highlight-item:hover .highlight-icon {
@@ -325,7 +330,7 @@ a { text-decoration: none; color: inherit; transition: var(--transicion); }
     font-weight: 700;
     color: var(--color-blanco);
     margin-bottom: 5px;
-    transition: var(--transicion);
+    transition: color 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .highlight-item:hover h4 {
@@ -351,7 +356,7 @@ a { text-decoration: none; color: inherit; transition: var(--transicion); }
     border-radius: 8px;
     padding: 25px;
     position: relative;
-    transition: var(--transicion);
+    transition: border-color 0.3s cubic-bezier(0.4, 0, 0.2, 1), transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     cursor: pointer;
     overflow: hidden;
 }
@@ -367,6 +372,7 @@ a { text-decoration: none; color: inherit; transition: var(--transicion); }
     transform: scaleX(0);
     transform-origin: left;
     transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    will-change: transform;
 }
 
 .habilidad-block:hover {
@@ -390,7 +396,7 @@ a { text-decoration: none; color: inherit; transition: var(--transicion); }
     font-size: 1.3rem;
     font-weight: 700;
     color: var(--color-blanco);
-    transition: var(--transicion);
+    transition: color 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .habilidad-block:hover h3 {
@@ -422,7 +428,7 @@ a { text-decoration: none; color: inherit; transition: var(--transicion); }
     border: 1px solid rgba(230, 232, 239, 0.1);
     padding: 6px 12px;
     border-radius: 20px;
-    transition: var(--transicion);
+    transition: border-color 0.3s cubic-bezier(0.4, 0, 0.2, 1), color 0.3s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .habilidad-tag:hover {
@@ -458,6 +464,8 @@ a { text-decoration: none; color: inherit; transition: var(--transicion); }
 .seccion-contacto-index {
     padding: 35px 0;
     background-color: var(--color-negro);
+    content-visibility: auto;
+    contain-intrinsic-size: auto 480px;
 }
 
 .marco-diseno-contacto {
@@ -488,6 +496,7 @@ a { text-decoration: none; color: inherit; transition: var(--transicion); }
     transform: translateX(-100%);
     transition: transform 1.8s cubic-bezier(0.16, 1, 0.3, 1);
     z-index: 5;
+    will-change: transform;
 }
 
 .marco-diseno-contacto.linea-activa::before {
@@ -537,7 +546,7 @@ a { text-decoration: none; color: inherit; transition: var(--transicion); }
     position: relative;
     padding-left: 0;
     cursor: pointer;
-    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), padding-left 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
 }
 
 .bloque-dato:hover {
@@ -583,7 +592,7 @@ a { text-decoration: none; color: inherit; transition: var(--transicion); }
     letter-spacing: 1px;
     position: relative;
     overflow: hidden;
-    transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+    transition: background-color 0.4s cubic-bezier(0.25, 1, 0.5, 1), color 0.4s cubic-bezier(0.25, 1, 0.5, 1), transform 0.4s cubic-bezier(0.25, 1, 0.5, 1), box-shadow 0.4s cubic-bezier(0.25, 1, 0.5, 1);
     border-radius: 5px;
 }
 
@@ -591,11 +600,12 @@ a { text-decoration: none; color: inherit; transition: var(--transicion); }
     content: '';
     position: absolute;
     top: 0;
-    left: -100%;
+    left: 0;
     width: 100%;
     height: 100%;
     background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
-    transition: left 0.6s;
+    transform: translateX(-100%);
+    transition: transform 0.6s ease;
 }
 
 .boton-index-premium:hover {
@@ -606,7 +616,7 @@ a { text-decoration: none; color: inherit; transition: var(--transicion); }
 }
 
 .boton-index-premium:hover::before {
-    left: 100%;
+    transform: translateX(100%);
 }
 
 .flecha-btn {
@@ -628,7 +638,7 @@ a { text-decoration: none; color: inherit; transition: var(--transicion); }
     position: relative;
     padding-left: 0;
     cursor: pointer;
-    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), padding-left 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
 }
 
 .enlace-contacto:hover {
@@ -667,6 +677,8 @@ a { text-decoration: none; color: inherit; transition: var(--transicion); }
     background-color: #0b0c0f;
     padding: 60px 0 30px 0;
     border-top: 1px solid #283042;
+    content-visibility: auto;
+    contain-intrinsic-size: auto 240px;
 }
 
 .footer-top { display: flex; justify-content: space-between; align-items: center; padding-bottom: 40px; }
@@ -685,7 +697,7 @@ a { text-decoration: none; color: inherit; transition: var(--transicion); }
 .link-pie::after { 
     content: ''; position: absolute; width: 100%; height: 1px;
     bottom: -2px; left: 0; background: #fff;
-    transform: scaleX(0); transition: transform .3s;
+    transform: scaleX(0); transition: transform .3s ease;
 }
 
 .link-pie:hover::after { transform: scaleX(1); }
@@ -698,7 +710,8 @@ a { text-decoration: none; color: inherit; transition: var(--transicion); }
 }
 
 .footer-bottom { display: flex; justify-content: center; gap: 20px; }
-.icono-red { width: 24px; height: 24px; opacity: .8; transition: .3s; }
+.icono-red { width: 24px; height: 24px; opacity: .8; transition: opacity 0.3s ease; }
+.icono-red:hover { opacity: 1; }
 
 /* =================================================================
    SCROLLBAR
@@ -722,7 +735,6 @@ a { text-decoration: none; color: inherit; transition: var(--transicion); }
     border: 3px solid #0F1115;
     border-radius: 0;
     box-shadow: inset 0 0 0 1px rgba(45, 107, 255, 0.12);
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 ::-webkit-scrollbar-thumb:hover {
@@ -777,12 +789,13 @@ body.no-scroll {
         right: -100%; 
         width: 100%; 
         height: 100vh;
+        height: 100dvh;
         background-color: #0f1115;
         display: flex;
         flex-direction: column; 
         justify-content: center; 
         align-items: center;     
-        transition: .4s ease; 
+        transition: right 0.4s ease; 
         padding: 40px; 
         z-index: 2500;
         overflow: hidden; 
@@ -817,7 +830,7 @@ body.no-scroll {
     .menu-socials img {
         width: 24px; 
         opacity: .8;
-        transition: .3s;
+        transition: opacity 0.3s ease, transform 0.3s ease;
     }
     
     .menu-socials img:hover { opacity: 1; transform: scale(1.1); }
@@ -827,6 +840,11 @@ body.no-scroll {
     .hero-subtitulo { font-size: 1rem; padding: 0 15px; }
     
     .video-fondo {
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        transform: none;
         object-fit: contain;
         background-color: #000;
     }
@@ -849,15 +867,10 @@ body.no-scroll {
         gap: 40px;
     }
     
-    .titulo-sobre-mi {
-        font-size: 2.2rem;
-    }
-    
     .habilidad-block {
         padding: 20px;
     }
     
-    /* MEJORA: Tags de habilidad centrados y alineados en tablet */
     .habilidad-tags {
         justify-content: center;
         display: flex;
@@ -872,23 +885,17 @@ body.no-scroll {
         margin: 5px;
     }
 
-    /* =====================================================
-       AJUSTE: Disposición de bloques de habilidades en tablet
-       - Número par: dos columnas equilibradas
-       - Número impar (3): dos arriba, uno centrado abajo
-       ===================================================== */
     .sobre-mi-habilidades {
         display: grid;
         grid-template-columns: 1fr 1fr;
         gap: 20px;
     }
 
-    /* Cuando hay exactamente 3 habilidades, centrar la tercera */
     .sobre-mi-habilidades .habilidad-block:nth-child(3):last-child {
-        grid-column: 1 / -1;   /* Ocupa ambas columnas */
+        grid-column: 1 / -1;
         justify-self: center;
         width: 100%;
-        max-width: 400px;      /* Ancho controlado para no estirar */
+        max-width: 400px;
     }
     
     .grid-contacto-diseno {
@@ -920,10 +927,6 @@ body.no-scroll {
         padding: 60px 0;
     }
     
-    .titulo-sobre-mi {
-        font-size: 1.8rem;
-    }
-    
     .highlight-item {
         padding: 15px;
     }
@@ -932,35 +935,33 @@ body.no-scroll {
         padding: 15px;
     }
 
-    /* Bloques de habilidades en una sola columna para tablets pequeñas */
     .sobre-mi-habilidades {
         grid-template-columns: 1fr;
     }
     
-    /* MEJORA: Tags de habilidad en grid adaptable, más compactos */
+    /* Distribución uniforme en 2 columnas (forma grilla 2x2 en Área 02) */
     .habilidad-tags {
         display: grid;
-        grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+        grid-template-columns: repeat(2, 1fr);
         gap: 8px;
-        justify-items: center;
+        justify-items: stretch;
     }
     
     .habilidad-tag {
         margin: 0;
+        min-width: 0;
         width: 100%;
         text-align: center;
         padding: 8px 12px;
         font-size: 0.85rem;
     }
 
-    /* Ajuste para el bloque centrado en pantallas medianas */
     .sobre-mi-habilidades .habilidad-block:nth-child(3):last-child {
         max-width: 100%;
     }
 }
 
 @media (max-width: 480px) {
-    /* MEJORA: Ajustes específicos para pantallas muy pequeñas */
     .habilidad-tags {
         grid-template-columns: repeat(2, 1fr);
         gap: 6px;
@@ -970,24 +971,7 @@ body.no-scroll {
         font-size: 0.75rem;
         padding: 6px 8px;
     }
-    
-    /* Caso especial para áreas con 3 tags (como el área 2) */
-    .habilidad-block:nth-child(2) .habilidad-tags {
-        grid-template-columns: repeat(2, 1fr);
-    }
-    
-    .habilidad-block:nth-child(2) .habilidad-tag:nth-child(3) {
-        grid-column: span 2;
-        max-width: 180px;
-        margin: 0 auto;
-    }
-    
-    /* Asegurar que el tercer tag esté centrado cuando ocupa ambas columnas */
-    .habilidad-block:nth-child(2) .habilidad-tag:last-child {
-        justify-self: center;
-    }
 
-    /* Asegurar que el tercer bloque ocupe todo el ancho en móvil */
     .sobre-mi-habilidades .habilidad-block:nth-child(3):last-child {
         max-width: 100%;
     }

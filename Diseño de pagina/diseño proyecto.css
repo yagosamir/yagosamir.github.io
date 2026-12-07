@@ -10,9 +10,6 @@
     --ancho-maximo: 1260px;
     --easing-smooth: cubic-bezier(0.4, 0, 0.2, 1);
     --brillo-hover: 0 0 20px rgba(45, 107, 255, 0.3);
-    --color-completado: #4CAF50;
-    --color-progreso: #FF9800;
-    --color-pendiente: #9E9E9E;
     --color-fondo-secundario: rgba(23, 24, 27, 0.7);
 }
 
@@ -232,7 +229,7 @@ a {
 
 .metadatos-grid {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(3, 1fr);
     gap: 30px;
 }
 
@@ -256,37 +253,6 @@ a {
     font-weight: 500;
 }
 
-/* Estados del proyecto */
-.estado-completado {
-    color: var(--color-completado);
-    background: rgba(76, 175, 80, 0.1);
-    padding: 6px 12px;
-    border-radius: 12px;
-    font-size: 0.8rem;
-    font-weight: 700;
-    display: inline-block;
-}
-
-.estado-progreso {
-    color: var(--color-progreso);
-    background: rgba(255, 152, 0, 0.15);
-    padding: 6px 12px;
-    border-radius: 12px;
-    font-size: 0.8rem;
-    font-weight: 700;
-    display: inline-block;
-}
-
-.estado-pendiente {
-    color: var(--color-pendiente);
-    background: rgba(158, 158, 158, 0.15);
-    padding: 6px 12px;
-    border-radius: 12px;
-    font-size: 0.8rem;
-    font-weight: 700;
-    display: inline-block;
-}
-
 /* ==================================================================================
    VISUALIZACIÓN PRINCIPAL (con imagen)
    ================================================================================== */
@@ -302,7 +268,6 @@ a {
     position: relative;
     transition: all 0.4s var(--easing-smooth);
     min-height: 500px;
-    /* Ya no usamos flex para centrar contenido, la imagen ocupará todo */
 }
 
 .visual-proyecto:hover {
@@ -318,7 +283,7 @@ a {
 }
 
 .visual-proyecto img {
-    object-fit: cover; /* Cubre todo el contenedor sin deformarse */
+    object-fit: cover;
 }
 
 /* ==================================================================================
@@ -342,7 +307,6 @@ a {
     gap: 50px;
 }
 
-/* Secciones de contenido - Estado inicial controlado por JS en desktop */
 .seccion-cabecera {
     display: flex;
     align-items: center;
@@ -418,7 +382,6 @@ a {
     overflow: hidden;
 }
 
-/* Línea animada de izquierda a derecha en hover */
 .sidebar-card::after {
     content: '';
     position: absolute;
@@ -439,56 +402,6 @@ a {
 
 .sidebar-card:hover::after {
     width: 100%;
-}
-
-/* ==================================================================================
-   NAVEGACIÓN ENTRE PROYECTOS
-   ================================================================================== */
-.navegacion-proyectos {
-    padding: 60px 0 40px;
-    border-top: 1px solid rgba(230, 232, 239, 0.08);
-}
-
-.navegacion-titulo {
-    font-size: 0.75rem;
-    font-weight: 800;
-    color: var(--color-boton);
-    letter-spacing: 0.12em;
-    margin-bottom: 30px;
-    text-align: center;
-    text-transform: uppercase;
-}
-
-.navegacion-cards {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 25px;
-    margin-bottom: 40px;
-}
-
-/* Agrega esto después de .navegacion-cards: */
-.navegacion-card-centro {
-    display: flex;
-    justify-content: center;
-    margin-bottom: 40px;
-}
-
-.navegacion-card-centro .navegacion-card {
-    max-width: 500px;
-    width: 100%;
-    text-align: center;
-}
-
-.navegacion-card {
-    background: var(--color-fondo-secundario);
-    border: 1px solid rgba(230, 232, 239, 0.08);
-    border-radius: 12px;
-    padding: 25px;
-    text-decoration: none;
-    display: block;
-    transition: all 0.3s var(--easing-smooth);
-    position: relative;
-    overflow: hidden;
 }
 
 .sidebar-titulo {
@@ -527,7 +440,7 @@ a {
     text-align: right;
 }
 
-/* Tecnologías - Texto perfectamente centrado */
+/* Tecnologías */
 .tecnologias-lista {
     display: flex;
     flex-wrap: wrap;
@@ -559,7 +472,7 @@ a {
     transform: translateY(-2px);
 }
 
-/* Archivos - Contenido perfectamente centrado */
+/* Archivos */
 .archivos-lista {
     display: flex;
     flex-direction: column;
@@ -701,7 +614,7 @@ a {
 }
 
 /* ==================================================================================
-   NUEVO: Enlace externo estilo similar a archivos (para el socio)
+   Enlace externo estilo similar a archivos (para el socio)
    ================================================================================== */
 .enlace-externo-item {
     display: flex;
@@ -835,6 +748,18 @@ a {
     margin-bottom: 40px;
 }
 
+.navegacion-card-centro {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 40px;
+}
+
+.navegacion-card-centro .navegacion-card {
+    max-width: 500px;
+    width: 100%;
+    text-align: center;
+}
+
 .navegacion-card {
     background: var(--color-fondo-secundario);
     border: 1px solid rgba(230, 232, 239, 0.08);
@@ -847,7 +772,6 @@ a {
     overflow: hidden;
 }
 
-/* Línea animada de izquierda a derecha en hover */
 .navegacion-card::after {
     content: '';
     position: absolute;
@@ -1108,7 +1032,7 @@ body.no-scroll { overflow: hidden; height: 100vh; }
     .proyecto-subtitulo { font-size: 1rem; }
     
     /* Metadatos responsive */
-    .metadatos-grid { grid-template-columns: repeat(2, 1fr); gap: 20px; }
+    .metadatos-grid { grid-template-columns: repeat(3, 1fr); gap: 20px; }
     
     /* Visualización responsive */
     .visual-proyecto { min-height: 350px; }
@@ -1151,6 +1075,7 @@ body.no-scroll { overflow: hidden; height: 100vh; }
     /* Ajustes para tablets pequeñas */
     .proyecto-titulo { font-size: 2rem; }
     .seccion-titulo { font-size: 1.5rem; }
+    .metadatos-grid { grid-template-columns: 1fr; gap: 15px; }
     
     .visual-proyecto { min-height: 300px; }
     
@@ -1163,7 +1088,6 @@ body.no-scroll { overflow: hidden; height: 100vh; }
     /* Ajustes para móviles */
     .proyecto-titulo { font-size: 1.8rem; }
     .seccion-titulo { font-size: 1.3rem; }
-    .metadatos-grid { grid-template-columns: 1fr; }
     
     .visual-proyecto { min-height: 250px; }
     
