@@ -219,10 +219,10 @@ a {
     transition: filter 0.4s ease, opacity 0.4s ease, transform 0.4s ease;
 }
 
-.logo-img[src*="Proteus"] { height: 100px; opacity: .7; }
+.logo-img[src*="Fusion"] { height: 36px; }
+.logo-img[src*="Notion"] { height: 94px; }
 
 .logo-img:hover { filter: grayscale(0%); opacity: 1; transform: scale(1.1); cursor: pointer; }
-.logo-img[src*="Proteus"]:hover { height: 100px; transform: scale(1.05); }
 
 /* =================================================================
    SECCIÓN SOBRE MÍ
